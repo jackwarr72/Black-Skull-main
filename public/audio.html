@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NotEnoughTime Song</title>
+    <style>
+        body {
+            background-color: #121212; /* Dark background */
+            color: #f0f0f0;           /* Light text */
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        h2 {
+            color: #ff4081; /* Accent color for the title */
+            transition: color 0.3s ease; /* Smooth color change */
+        }
+
+        audio {
+            width: 300px;             /* Custom width */
+            border: 2px solid #ff4081; /* Accent border */
+            border-radius: 10px;      /* Rounded corners */
+            padding: 5px;
+            background-color: #1e1e1e;
+        }
+    </style>
+</head>
+<body>
+    <h2 id="songTitle">NotEnoughTime</h2>
+    <audio id="player" controls autoplay loop>
+        <source src="NotEnoughTime.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // Sync the title color with the audio player's border color
+        const audioPlayer = document.getElementById('player');
+        const songTitle = document.getElementById('songTitle');
+        const accentColor = window.getComputedStyle(audioPlayer).borderColor;
+        songTitle.style.color = accentColor;
+    </script>
+</body>
+</html>

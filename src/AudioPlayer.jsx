@@ -18,7 +18,7 @@ const AudioPlayer = () => {
     if (audioRef.current) {
       audioRef.current.muted = isMuted;
       if (!isMuted) {
-        audioRef.current.play().catch(error => {
+        audioRef.current.play().catch(() => {
           console.log("Autoplay blocked by browser. User interaction required.");
           setIsMuted(true);
         });
@@ -34,18 +34,18 @@ const AudioPlayer = () => {
     <div className="fixed bottom-6 right-6 z-[60] flex items-center gap-3">
       <div className={`flex items-center gap-1 h-8 px-2 bg-neutral-900/80 backdrop-blur-md border border-neutral-800 rounded-full transition-all duration-500 overflow-hidden ${isMuted ? 'w-0 opacity-0' : 'w-24 opacity-100'}`}>
         <div className="flex gap-0.5 items-end h-3">
-          {[1, 2, 3, 4, 5].map((i) => (
+          {[40, 70, 50, 90, 60].map((height, i) => (
             <div 
               key={i} 
               className="w-1 bg-red-600 animate-audio-bar" 
               style={{ 
-                height: `${Math.random() * 100}%`,
+                height: `${height}%`,
                 animationDelay: `${i * 0.1}s` 
               }}
             />
           ))}
         </div>
-        <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 whitespace-nowrap">Barbarella</span>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 whitespace-nowrap">NotEnoughTime</span>
       </div>
       
       <button 
@@ -62,7 +62,7 @@ const AudioPlayer = () => {
 
       <audio 
         ref={audioRef}
-        src="/Barbarella.mp3" 
+        src="/NotEnoughTime.mp3" 
         loop 
         preload="auto"
       />
